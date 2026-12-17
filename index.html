@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Luyện Tập - Unit 4 & Unit 5 (English 12)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f3f5f8;
+      color: #1f2937;
+    }
+    header {
+      background-color: #1d63dc;
+      color: #ffffff;
+      text-align: center;
+      padding: 32px 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    header h1 {
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 820px;
+      margin: 30px auto;
+      padding: 0 16px 40px;
+    }
+    .quiz-card, .result-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-weight: 600;
+      color: #374151;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .score-badge {
+      background: #eef4ff;
+      color: #1d63dc;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    .question-text {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .option-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #1d63dc;
+      background: #f5f8ff;
+    }
+    .option-btn.selected {
+      border-color: #1d63dc;
+      background: #e8f0fe;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-group {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      background-color: #1d63dc;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .btn:hover:not(:disabled) {
+      background-color: #154eb3;
+    }
+    .btn:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+    .btn-submit {
+      background-color: #16a34a;
+    }
+    .btn-submit:hover:not(:disabled) {
+      background-color: #15803d;
+    }
+
+    /* Bảng điều hướng nhanh các câu hỏi */
+    .question-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #374151;
+    }
+    .q-dot.answered {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1d4ed8;
+    }
+    .q-dot.current {
+      outline: 2px solid #1d63dc;
+      outline-offset: 1px;
+    }
+
+    /* Giao diện màn hình chào và nhập tên */
+    #welcome-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .welcome-box {
+      background: #ffffff;
+      color: #333;
+      padding: 25px 30px;
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .owner-notice {
+      background: #f0f7ff;
+      border-left: 4px solid #007bff;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: left;
+      font-size: 14px;
+      border-radius: 4px;
+      line-height: 1.5;
+    }
+    .owner-notice p { margin: 4px 0; }
+    .warning-text { color: #d9534f; font-style: italic; font-size: 13px; }
+    .wish-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: #1d63dc;
+    }
+    #start-btn {
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #start-btn:hover { background: #218838; }
+
+    /* Thanh thông tin thí sinh */
+    #student-bar {
+      display: none;
+      background: #e9ecef;
+      color: #333;
+      padding: 10px 18px;
+      font-size: 14px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wish-banner {
+      color: #0d6efd;
+      font-weight: 600;
+    }
+
+    /* Giao diện kết quả sau khi nộp bài */
+    .result-card {
+      display: none;
+    }
+    .result-header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f3f4f6;
+      margin-bottom: 24px;
+    }
+    .final-score {
+      font-size: 42px;
+      font-weight: 800;
+      color: #1d63dc;
+      margin: 10px 0;
+    }
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 15px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-correct { color: #16a34a; font-weight: 700; }
+    .stat-wrong { color: #dc2626; font-weight: 700; }
+    .result-wish {
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      margin-top: 12px;
+    }
+    .wrong-list-title {
+      font-size: 18px;
+      color: #dc2626;
+      margin-bottom: 14px;
+    }
+    .wrong-item {
+      border: 1px solid #fecaca;
+      background: #fffafa;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .wrong-q {
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    .ans-row {
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .ans-user-wrong {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .ans-right {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+    }
+    .ans-explain {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: #4b5563;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Màn hình chào & xác thực danh sách -->
+  <div id="welcome-overlay">
+    <div class="welcome-box">
+      <h2 style="margin-top: 0; color: #0056b3;">TRẮC NGHIỆM LUYỆN TẬP</h2>
+
+      <div class="owner-notice">
+        <p><strong>Biên soạn & Bản quyền:</strong> Hoàng Phạm</p>
+        <p><strong>Liên hệ / Zalo:</strong> 09xx.xxx.xxx</p>
+        <p class="warning-text">⚠️ Link lưu hành nội bộ. Chỉ học sinh có tên và lớp trong danh sách mới được truy cập.</p>
+      </div>
+
+      <div class="wish-box">
+        🍀 <strong>Lời chúc:</strong> Chúc các bạn bình tĩnh, tự tin, đọc kỹ đề và đạt điểm thật cao trong kỳ kiểm tra sắp tới!
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="student-name" placeholder="Nhập đầy đủ họ và tên (VD: Bùi Bảo Thiên Anh)..." autocomplete="off">
+        <input type="text" id="student-class" placeholder="Nhập lớp (VD: 12A6)..." autocomplete="off">
+        <p id="error-msg" style="color: #e74c3c; font-size: 13px; display: none; margin: 6px 0 0 0; font-weight: 500;"></p>
+      </div>
+
+      <button type="button" id="start-btn" onclick="batDauLamBai()">Bắt đầu làm bài</button>
+    </div>
+  </div>
+
+  <!-- Thanh hiển thị tên thí sinh sau khi vào bài -->
+  <div id="student-bar">
+    <span class="wish-banner">✨ Chúc bạn làm bài thật tốt và đạt điểm tối đa!</span>
+    <span>Thí sinh: <strong id="display-name"></strong> | Lớp: <strong id="display-class"></strong></span>
+  </div>
+
+  <header>
+    <h1>TRẮC NGHIỆM LUYỆN TẬP - UNIT 4 & UNIT 5</h1>
+    <p>English 12 - Semester I (52 câu hỏi)</p>
+  </header>
+
+  <div class="container">
+    <!-- Khung làm bài -->
+    <div class="quiz-card" id="quiz-container">
+      <div class="top-bar">
+        <span id="tienDo">Câu 1 / 52</span>
+        <span class="score-badge" id="daChonBadge">Đã chọn: 0 / 52</span>
+      </div>
+
+      <div class="question-text" id="noiDungCauHoi">Đang tải câu hỏi...</div>
+      <div class="options-list" id="danhSachDapAn"></div>
+
+      <div class="controls">
+        <div class="nav-group">
+          <button type="button" class="btn" id="btnTruoc" onclick="cauTruoc()">Câu trước</button>
+          <button type="button" class="btn" id="btnSau" onclick="cauSau()">Câu tiếp theo</button>
+        </div>
+        <button type="button" class="btn btn-submit" id="btnNopBai" onclick="nopBai()">Nộp bài & Xem điểm</button>
+      </div>
+
+      <div class="question-nav-grid" id="bangDieuHuong"></div>
+    </div>
+
+    <!-- Khung kết quả & xem lại câu sai -->
+    <div class="result-card" id="result-container">
+      <div class="result-header">
+        <h2>KẾT QUẢ BÀI LÀM</h2>
+        <p id="result-student-info" style="margin-top: 6px; color: #4b5563;"></p>
+        <div class="final-score" id="final-score-text">0.00 / 10 điểm</div>
+        <div class="result-stats">
+          <span class="stat-correct" id="stat-correct-text">✅ Số câu đúng: 0</span>
+          <span class="stat-wrong" id="stat-wrong-text">❌ Số câu sai / bỏ trống: 0</span>
+        </div>
+        <div class="result-wish" id="result-wish-text"></div>
+        <div style="margin-top: 18px;">
+          <button type="button" class="btn" onclick="lamLai()">Làm lại từ đầu</button>
+        </div>
+      </div>
+
+      <div id="wrong-answers-section">
+        <h3 class="wrong-list-title">📌 Chi tiết các câu làm sai (Cần ôn lại):</h3>
+        <div id="wrong-answers-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DANH SÁCH HỌC SINH ĐƯỢC PHÉP VÀO LÀM BÀI (Lớp 12A6)
+    // =========================================================================
+    const DANH_SACH_HOC_SINH = [
+      { ten: "Bùi Bảo Thiên Anh", lop: "12A6" },
+      { ten: "Phạm Quốc Anh", lop: "12A6" },
+      { ten: "Vũ Kim Anh", lop: "12A6" },
+      { ten: "Nguyễn Duy Bảo", lop: "12A6" },
+      { ten: "Dương Thị Ngọc Bích", lop: "12A6" },
+      { ten: "Nguyễn Phan Ngọc Minh Châu", lop: "12A6" },
+      { ten: "Đào Công Danh", lop: "12A6" },
+      { ten: "Chúc Nguyễn Thành Đạt", lop: "12A6" },
+      { ten: "Nguyễn Anh Hiếu", lop: "12A6" },
+      { ten: "Phạm Minh Hoàng", lop: "12A6" },
+      { ten: "Bùi Thu Huệ", lop: "12A6" },
+      { ten: "Nguyễn Thanh Huyền", lop: "12A6" },
+      { ten: "Huỳnh Quốc Khang", lop: "12A6" },
+      { ten: "Hồ Hoàng Anh Khoa", lop: "12A6" },
+      { ten: "Nguyễn Minh Khôi", lop: "12A6" },
+      { ten: "Lê Thị Thu Lệ", lop: "12A6" },
+      { ten: "Hoàng Thị Thùy Linh", lop: "12A6" },
+      { ten: "Trần Quốc Linh", lop: "12A6" },
+      { ten: "Mai Hoàng Long", lop: "12A6" },
+      { ten: "Nguyễn Anh Minh", lop: "12A6" },
+      { ten: "Bùi Thị Hạ My", lop: "12A6" },
+      { ten: "Nguyễn Hoàng Tuyết Ngân", lop: "12A6" },
+      { ten: "Nguyễn Ngọc Kim Ngân", lop: "12A6" },
+      { ten: "Trần Trí Nguyễn", lop: "12A6" },
+      { ten: "Phan Thị Huỳnh Như", lop: "12A6" },
+      { ten: "Lại Hoàng Phúc", lop: "12A6" },
+      { ten: "Lâm Duy Phúc", lop: "12A6" },
+      { ten: "Nguyễn Ngọc Minh Phương", lop: "12A6" },
+      { ten: "Phan Phùng Quang", lop: "12A6" },
+      { ten: "Trịnh Minh Quân", lop: "12A6" },
+      { ten: "Nguyễn Phú Quý", lop: "12A6" },
+      { ten: "Trần Huỳnh Vân Quyên", lop: "12A6" },
+      { ten: "Trương Thành Tài", lop: "12A6" },
+      { ten: "Nguyễn Nhật Minh Thiện", lop: "12A6" },
+      { ten: "Cao Xuân Thông", lop: "12A6" },
+      { ten: "Phạm Quang Thuật", lop: "12A6" },
+      { ten: "Lại Thị Phương Thúy", lop: "12A6" },
+      { ten: "Nguyễn Thị Thanh Thúy", lop: "12A6" },
+      { ten: "Nguyễn Phước Toàn", lop: "12A6" },
+      { ten: "Lê Ngọc Bảo Trâm", lop: "12A6" },
+      { ten: "Lê Nguyễn Bích Trâm", lop: "12A6" },
+      { ten: "Nguyễn Quang Trí", lop: "12A6" },
+      { ten: "Nghiêm Thanh Tùng", lop: "12A6" },
+      { ten: "Lê Đặng Tú Uyên", lop: "12A6" },
+      { ten: "Trần Nguyễn Thảo Uyên", lop: "12A6" },
+      { ten: "Nguyễn Thùy Vân", lop: "12A6" },
+      { ten: "Huỳnh Như Ý", lop: "12A6" }
+    ];
+
+    // =========================================================================
+    // 2. KHO CÂU HỎI: UNIT 4 (1-26) & UNIT 5 (1-26)
+    // =========================================================================
+    const DANH_SACH_CAU_HOI = [
+      // ---------------- UNIT 4: URBANISATION (Câu 1 - 26) ----------------
+      {
+        cauHoi: "[Unit 4 - Question 1] Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation:\nA. process | B. problem | C. shopping | D. pleasure",
+        luaChon: ["A. process", "B. problem", "C. shopping", "D. pleasure"],
+        dapAnDung: 0,
+        giaiThich: "process (/ˈprəʊses/ - Anh Anh) khác với problem (/ˈprɒbləm/), shopping (/ˈʃɒpɪŋ/) ở âm nguyên âm ngắn /ɒ/."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 2] Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation:\nA. increase | B. speaker | C. disease | D. ... (bị cắt ở ảnh)",
+        luaChon: ["A. increase", "B. speaker", "C. disease", "D. ..."],
+        dapAnDung: 0,
+        giaiThich: "Kiểm tra lại phương án D trên bản in gốc nếu cần."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 3] Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of stress:\nA. concern | B. traffic | C. village | D. neighbour",
+        luaChon: ["A. concern", "B. traffic", "C. village", "D. neighbour"],
+        dapAnDung: 0,
+        giaiThich: "concern nhấn âm 2 (/kənˈsɜːn/); traffic, village, neighbour nhấn âm 1."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 4] Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of stress:\nA. addition | B. resident | C. electric | D. expensive",
+        luaChon: ["A. addition", "B. resident", "C. electric", "D. expensive"],
+        dapAnDung: 1,
+        giaiThich: "resident nhấn âm 1 (/ˈrezɪdənt/); addition, electric, expensive nhấn âm 2."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 5] Many young people move to big cities to ______ better job opportunities.",
+        luaChon: ["A. seek", "B. prevent", "C. reduce", "D. protect"],
+        dapAnDung: 0,
+        giaiThich: "seek opportunities: tìm kiếm cơ hội."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 6] The city's ______ needs upgrading to meet the demands from its citizens.",
+        luaChon: ["A. leisure", "B. convenience", "C. infrastructure", "D. unemployment"],
+        dapAnDung: 2,
+        giaiThich: "infrastructure (cơ sở hạ tầng) cần được nâng cấp để đáp ứng nhu cầu cư dân."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 7] Traffic in the ______ is a nightmare for commuters.",
+        luaChon: ["A. resident", "B. rush hour", "C. urbanization", "D. concern"],
+        dapAnDung: 1,
+        giaiThich: "rush hour: giờ cao điểm."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 8] The government plans to improve public transport to reduce traffic ______.",
+        luaChon: ["A. pollution", "B. congestion", "C. facility", "D. employment"],
+        dapAnDung: 1,
+        giaiThich: "traffic congestion: ùn tắc giao thông."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 9] Many city residents suffer ______ air pollution every day.",
+        luaChon: ["A. of", "B. about", "C. from", "D. by"],
+        dapAnDung: 2,
+        giaiThich: "suffer from + bệnh/vấn đề sức khỏe hoặc ô nhiễm."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 10] Thousands of people migrate ______ rural areas to large cities every year.",
+        luaChon: ["A. on", "B. from", "C. at", "D. about"],
+        dapAnDung: 1,
+        giaiThich: "migrate from ... to ...: di cư từ ... đến ..."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 11] The new policy will contribute ______ sustainable urban development.",
+        luaChon: ["A. with", "B. on", "C. to", "D. for"],
+        dapAnDung: 2,
+        giaiThich: "contribute to + N/V-ing: đóng góp vào."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 12] There are ______ high-rise buildings in the city centre than there were ten years ago.",
+        luaChon: ["A. much", "B. more", "C. little", "D. less"],
+        dapAnDung: 1,
+        giaiThich: "So sánh hơn với danh từ đếm được số nhiều (high-rise buildings) + 'than' -> dùng 'more'."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 13] Only ______ people choose to move back to the countryside after living in a city.",
+        luaChon: ["A. a few", "B. much", "C. every", "D. another"],
+        dapAnDung: 0,
+        giaiThich: "(a) few + danh từ đếm được số nhiều (people)."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 14] Rapid ______ has changed the appearance of many Vietnamese cities.",
+        luaChon: ["A. urban", "B. urbanise", "C. urbanisation", "D. urbanising"],
+        dapAnDung: 2,
+        giaiThich: "Sau tính từ 'rapid' cần danh từ: urbanisation (đô thị hóa)."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 15] The government is investing heavily in infrastructure ______.",
+        luaChon: ["A. develop", "B. developed", "C. development", "D. developing"],
+        dapAnDung: 2,
+        giaiThich: "infrastructure development: sự phát triển cơ sở hạ tầng."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 16] The city needs more ______ housing for low-income families.",
+        luaChon: ["A. afford", "B. affordable", "C. affordability", "D. affordably"],
+        dapAnDung: 1,
+        giaiThich: "affordable housing: nhà ở giá cả phải chăng."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 17] Many young people leave their hometown because of ______.",
+        luaChon: ["A. employ", "B. employment", "C. unemployed", "D. unemployment"],
+        dapAnDung: 3,
+        giaiThich: "because of + danh từ: unemployment (tình trạng thất nghiệp)."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 18] The increase in ______ has led to the expansion of urban neighborhoods to accommodate growing populations.",
+        luaChon: ["A. immigrate", "B. immigration", "C. immigrant", "D. immigrated"],
+        dapAnDung: 1,
+        giaiThich: "Sau giới từ 'in' cần danh từ: immigration (sự nhập cư)."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 19] This is the first time Henry ______ Ho Chi Minh's Mausoleum.",
+        luaChon: ["A. visited", "B. visits", "C. has visited", "D. had visited"],
+        dapAnDung: 2,
+        giaiThich: "Cấu trúc 'This is the first time + S + have/has + V3/ed'."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 20] Property prices are getting ______ expensive.",
+        luaChon: ["A. more and more", "B. more and most", "C. most and more", "D. most and most"],
+        dapAnDung: 0,
+        giaiThich: "So sánh kép diễn tả sự tăng tiến với tính từ dài: more and more + adj."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 21] The more houses we build, ______ space we have for planting trees.",
+        luaChon: ["A. the least", "B. the less than", "C. c. less", "D. the less"],
+        dapAnDung: 3,
+        giaiThich: "So sánh đồng tiến: The + so sánh hơn + S + V, the + so sánh hơn + S + V. 'space' không đếm được -> 'the less'."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 22] He is ______ honest man who always tells the truth.",
+        luaChon: ["A. an", "B. a", "C. the", "D. no article"],
+        dapAnDung: 0,
+        giaiThich: "'honest' bắt đầu bằng âm nguyên âm /ɒ/ -> dùng 'an'."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 23] He enjoys playing ______ guitar in his free time.",
+        luaChon: ["A. a", "B. an", "C. the", "D. no article"],
+        dapAnDung: 2,
+        giaiThich: "Trước tên nhạc cụ khi chơi đàn dùng mạo từ 'the': play the guitar."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 24] She is ______ student in my English class.",
+        luaChon: ["A. an", "B. a", "C. the", "D. no article"],
+        dapAnDung: 1,
+        giaiThich: "'student' đếm được số ít, nhắc đến lần đầu -> dùng 'a'."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 25] Arrange the sentences to make a meaningful paragraph:\na. More parks should be built in urban areas.\nb. Green spaces improve people's health.\nc. They also help reduce air pollution.",
+        luaChon: ["A. b - a - c", "B. a - b - c", "C. c - b - a", "D. a - c - b"],
+        dapAnDung: 1,
+        giaiThich: "Trình tự hợp lý: (a) Nêu giải pháp xây thêm công viên -> (b) Lợi ích sức khỏe -> (c) 'They also help...' bổ sung lợi ích giảm ô nhiễm."
+      },
+      {
+        cauHoi: "[Unit 4 - Question 26] Arrange the sentences to make a meaningful paragraph:\na. These problems require effective solutions.\nb. Urbanization has brought many benefits.\nc. However, it has also caused traffic congestion and pollution.\nd. Governments should invest in better public transport.",
+        luaChon: ["A. b - c - a - d", "B. c - b - a - d", "C. b - a - c - d", "D. d - b - c - a"],
+        dapAnDung: 0,
+        giaiThich: "Trình tự hợp lý: (b) Lợi ích đô thị hóa -> (c) Mặt trái (However...) -> (a) 'These problems' chỉ vấn đề ở câu c -> (d) Giải pháp cụ thể."
+      },
+
+      // ---------------- UNIT 5: THE WORLD OF WORK (Câu 1 - 26) ----------------
+      {
+        cauHoi: "[Unit 5 - Question 1] Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation:\nA. bonus | B. employ | C. overtime | D. local",
+        luaChon: ["A. bonus", "B. employ", "C. overtime", "D. local"],
+        dapAnDung: 1,
+        giaiThich: "employ (/ɪmˈplɔɪ/) có âm /ɔɪ/; bonus (/ˈbəʊnəs/), overtime (/ˈəʊvətaɪm/), local (/ˈləʊkl/) có âm /əʊ/."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 2] Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation:\nA. candidate | B. picture | C. technical | D. concentrate",
+        luaChon: ["A. candidate", "B. picture", "C. technical", "D. concentrate"],
+        dapAnDung: 1,
+        giaiThich: "picture (/ˈpɪktʃə(r)/) có âm /tʃ/; candidate (/ˈkændɪdət/), technical (/ˈteknɪkl/), concentrate (/ˈkɒnsntreɪt/) có âm /k/."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 3] Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of stress:\nA. retire | B. apply | C. follow | D. employ",
+        luaChon: ["A. retire", "B. apply", "C. follow", "D. employ"],
+        dapAnDung: 2,
+        giaiThich: "follow nhấn âm 1 (/ˈfɒləʊ/); retire, apply, employ nhấn âm 2."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 4] Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of stress:\nA. challenging | B. demanding | C. interesting | D. relevant",
+        luaChon: ["A. challenging", "B. demanding", "C. interesting", "D. relevant"],
+        dapAnDung: 1,
+        giaiThich: "demanding nhấn âm 2 (/dɪˈmɑːndɪŋ/); challenging (/ˈtʃælɪndʒɪŋ/), interesting (/ˈɪntrəstɪŋ/), relevant (/ˈreləvənt/) nhấn âm 1."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 5] Ms Smith devoted her entire life to social work because she knew that it was a ______ career.",
+        luaChon: ["A. rewarding", "B. difficult", "C. relevant", "D. demanding"],
+        dapAnDung: 0,
+        giaiThich: "rewarding career: nghề nghiệp bổ ích, đáng làm."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 6] Working ______ requires adjusting one's lifestyle to accommodate sleeping during the day.",
+        luaChon: ["A. nine-to-five", "B. day shifts", "C. night shifts", "D. office hours"],
+        dapAnDung: 2,
+        giaiThich: "Ngủ ban ngày thì phải làm việc theo ca đêm: night shifts."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 7] Many companies offer ______ training programs to help employees develop new abilities and improve performance.",
+        luaChon: ["A. job search", "B. jobless", "C. for-the-job", "D. on-the-job"],
+        dapAnDung: 3,
+        giaiThich: "on-the-job training: đào tạo ngay tại chỗ làm."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 8] The company posted a ______ for a software developer on their website.",
+        luaChon: ["A. blank", "B. vacancy", "C. gap", "D. hole"],
+        dapAnDung: 1,
+        giaiThich: "vacancy: vị trí tuyển dụng còn trống."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 9] Her first novel was loosely based ______ her own experience as a doctor.",
+        luaChon: ["A. on", "B. over", "C. up", "D. away"],
+        dapAnDung: 0,
+        giaiThich: "be based on: dựa trên."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 10] There are usually a lot of job seekers applying ______ one position. Only a few of them are shortlisted for an interview.",
+        luaChon: ["A. at", "B. to", "C. for", "D. in"],
+        dapAnDung: 2,
+        giaiThich: "apply for a position/job: ứng tuyển vào một vị trí/công việc."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 11] The occurrence of the disease is apparently related ______ standards of hygiene.",
+        luaChon: ["A. on", "B. after", "C. to", "D. with"],
+        dapAnDung: 2,
+        giaiThich: "be related to: có liên quan đến."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 12] There are ______ job opportunities for young people who have good digital skills today.",
+        luaChon: ["A. much", "B. many", "C. little", "D. a little"],
+        dapAnDung: 1,
+        giaiThich: "'job opportunities' là danh từ đếm được số nhiều -> dùng 'many'."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 13] ______ applicants had enough work experience, so the company extended the application deadline.",
+        luaChon: ["A. Much", "B. Little", "C. Few", "D. A little"],
+        dapAnDung: 2,
+        giaiThich: "'applicants' đếm được số nhiều; vì phải gia hạn hạn nộp nên số ứng viên đủ kinh nghiệm rất ít -> 'Few'."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 14] My father's company currently ______ 50 workers in total.",
+        luaChon: ["A. employment", "B. employs", "C. employable", "D. employer"],
+        dapAnDung: 1,
+        giaiThich: "Chủ ngữ số ít 'My father's company' + động từ chia thì hiện tại đơn: employs (tuyển dụng/sử dụng lao động)."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 15] With her ______ and experience, she would seem to be ideally suited to the job.",
+        luaChon: ["A. qualify", "B. qualified", "C. qualifying", "D. qualification"],
+        dapAnDung: 3,
+        giaiThich: "Sau tính từ sở hữu 'her' và liên kết đồng đẳng với 'experience' là danh từ: qualification (bằng cấp/trình độ)."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 16] Environmental impact is now a major ______ for companies like Unilever and Nestlé.",
+        luaChon: ["A. consideration", "B. considerable", "C. consider", "D. considerate"],
+        dapAnDung: 0,
+        giaiThich: "Sau tính từ 'major' cần danh từ: consideration (sự cân nhắc/mối quan tâm)."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 17] One disadvantage of a nine-to-five job is that the hours are not usually ______.",
+        luaChon: ["A. flexibly", "B. flexible", "C. flexibility", "D. inflexibility"],
+        dapAnDung: 1,
+        giaiThich: "Sau động từ to be 'are not usually' cần tính từ: flexible (linh hoạt)."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 18] Your ______ letter should provide details about your experience or skills listed on your CV.",
+        luaChon: ["A. application", "B. applicant", "C. applicable", "D. apply"],
+        dapAnDung: 0,
+        giaiThich: "application letter: thư xin việc / đơn ứng tuyển."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 19] My grandparents don't want to live in the city ______ they don't like the crowded streets and the traffic jams.",
+        luaChon: ["A. although", "B. because", "C. moreover", "D. if"],
+        dapAnDung: 1,
+        giaiThich: "Nêu lý do không muốn sống ở thành phố -> 'because' (bởi vì)."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 20] The team collaborated effectively, and ______ they achieved their goals.",
+        luaChon: ["A. as a result", "B. because", "C. although", "D. not only"],
+        dapAnDung: 0,
+        giaiThich: "Nêu kết quả của việc hợp tác hiệu quả -> 'as a result' (kết quả là)."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 21] ______ changes in the industry, the company adapted and thrived.",
+        luaChon: ["A. Although", "B. In spite of", "C. Because", "D. However"],
+        dapAnDung: 1,
+        giaiThich: "Trước cụm danh từ 'changes in the industry' diễn tả sự nhượng bộ -> 'In spite of'."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 22] Effective time management helps individuals not only meet deadlines ______ maintain work-life balance.",
+        luaChon: ["A. in spite", "B. and", "C. but also", "D. but"],
+        dapAnDung: 2,
+        giaiThich: "Cấu trúc tương quan: not only ... but also ... (không những ... mà còn ...)."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 23] Employees need to set goals ______ they have a clear direction for their work.",
+        luaChon: ["A. because", "B. so that", "C. although", "D. in order"],
+        dapAnDung: 1,
+        giaiThich: "Chỉ mục đích kèm mệnh đề -> 'so that' (để mà)."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 24] Some people prefer working independently, ______ others thrive in a team environment.",
+        luaChon: ["A. since", "B. so", "C. because", "D. while"],
+        dapAnDung: 3,
+        giaiThich: "Diễn tả hai vế tương phản -> 'while' (trong khi)."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 25] Arrange the sentences to make a meaningful conversation:\na. Isabella: I think so. More companies are emphasizing mental health and work-life balance.\nb. Jack: That's a big shift. It's about creating a supportive environment, not just focusing on profits.\nc. Jack: Do you think work culture is changing for the better?",
+        luaChon: ["A. c - b - a", "B. b - a - c", "C. b - c - a", "D. c - a - b"],
+        dapAnDung: 3,
+        giaiThich: "Trình tự hội thoại: (c) Jack đặt câu hỏi mở đầu -> (a) Isabella trả lời -> (b) Jack nhận xét tiếp nối."
+      },
+      {
+        cauHoi: "[Unit 5 - Question 26] Arrange the sentences to make a meaningful letter:\nDear Nam,\na. Although the job can be challenging at times, my colleagues are friendly and always ready to help me.\nb. I hope this experience will give me useful skills for my future career.\nc. I'm writing to tell you about my new part-time job at a local bookstore.\nd. So far, I have learned a lot about communicating with customers and working in a team.\nBest wishes,\nMinh",
+        luaChon: ["A. a - c - b - d", "B. c - a - d - b", "C. c - d - b - a", "D. d - a - c - b"],
+        dapAnDung: 1,
+        giaiThich: "Trình tự bức thư: (c) Lý do viết thư -> (a) Đồng nghiệp & môi trường làm việc -> (d) Những gì học được ('So far...') -> (b) Lời chúc/kỳ vọng kết thư."
+      }
+    ];
+
+    // =========================================================================
+    // 3. LOGIC XỬ LÝ XÁC THỰC, LÀM BÀI, CHẤM ĐIỂM & GHI GOOGLE SHEET
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWs0Qj-h2b6aNEhJTMVr82ReTO2aVfxXyXkwgqjh-T1b5PXbOm_29UZ52glgBuE4uOUg/exec";
+    let dongHienTaiTrenSheet = null;
+
+    let chiSoHienTai = 0;
+    let baiLamNguoiDung = new Array(DANH_SACH_CAU_HOI.length).fill(null);
+    let thiSinhHienTai = { ten: "", lop: "" };
+
+    function chuanHoaChuoi(str) {
+      return str.trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function batDauLamBai() {
+      const inputTen = document.getElementById("student-name").value;
+      const inputLop = document.getElementById("student-class").value;
+      const errorMsg = document.getElementById("error-msg");
+
+      const tenChuan = chuanHoaChuoi(inputTen);
+      const lopChuan = chuanHoaChuoi(inputLop);
+
+      if (!tenChuan || !lopChuan) {
+        errorMsg.textContent = "⚠️ Vui lòng nhập đầy đủ cả Họ và tên và Lớp!";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      const hopLe = DANH_SACH_HOC_SINH.find(
+        (hs) => chuanHoaChuoi(hs.ten) === tenChuan && chuanHoaChuoi(hs.lop) === lopChuan
+      );
+
+      if (!hopLe) {
+        errorMsg.textContent = "❌ Sai họ tên hoặc sai lớp! Bạn không có trong danh sách được phép làm bài.";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      thiSinhHienTai = { ten: hopLe.ten, lop: hopLe.lop };
+
+      document.getElementById("display-name").textContent = hopLe.ten;
+      document.getElementById("display-class").textContent = hopLe.lop;
+      document.getElementById("welcome-overlay").style.display = "none";
+      document.getElementById("student-bar").style.display = "flex";
+
+      dongHienTaiTrenSheet = null;
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          action: "access",
+          ten: hopLe.ten,
+          lop: hopLe.lop
+        })
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.status === "ok" && data.row) {
+            dongHienTaiTrenSheet = data.row;
+          }
+        })
+        .catch((err) => console.error("Lỗi ghi truy cập:", err));
+
+      khoiTaoBaiThi();
+    }
+
+    document.getElementById("student-class").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") batDauLamBai();
+    });
+    document.getElementById("student-name").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") batDauLamBai();
+    });
+
+    function khoiTaoBaiThi() {
+      chiSoHienTai = 0;
+      baiLamNguoiDung = new Array(DANH_SACH_CAU_HOI.length).fill(null);
+      document.getElementById("quiz-container").style.display = "block";
+      document.getElementById("result-container").style.display = "none";
+      hienThiCauHoi();
+    }
+
+    function hienThiCauHoi() {
+      const tongSoCau = DANH_SACH_CAU_HOI.length;
+      const cauHoiObj = DANH_SACH_CAU_HOI[chiSoHienTai];
+
+      document.getElementById("tienDo").textContent = `Câu ${chiSoHienTai + 1} / ${tongSoCau}`;
+      const soCauDaChon = baiLamNguoiDung.filter((x) => x !== null).length;
+      document.getElementById("daChonBadge").textContent = `Đã chọn: ${soCauDaChon} / ${tongSoCau}`;
+
+      document.getElementById("noiDungCauHoi").textContent = cauHoiObj.cauHoi;
+
+      const danhSachEl = document.getElementById("danhSachDapAn");
+      danhSachEl.innerHTML = "";
+
+      cauHoiObj.luaChon.forEach((noiDungLuaChon, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (baiLamNguoiDung[chiSoHienTai] === index) {
+          btn.classList.add("selected");
+        }
+        btn.textContent = noiDungLuaChon;
+        btn.onclick = () => chonDapAn(index);
+        danhSachEl.appendChild(btn);
+      });
+
+      document.getElementById("btnTruoc").disabled = chiSoHienTai === 0;
+      document.getElementById("btnSau").disabled = chiSoHienTai === tongSoCau - 1;
+
+      veBangDieuHuong();
+    }
+
+    function chonDapAn(indexLuaChon) {
+      baiLamNguoiDung[chiSoHienTai] = indexLuaChon;
+      hienThiCauHoi();
+    }
+
+    function cauTruoc() {
+      if (chiSoHienTai > 0) {
+        chiSoHienTai--;
+        hienThiCauHoi();
+      }
+    }
+
+    function cauSau() {
+      if (chiSoHienTai < DANH_SACH_CAU_HOI.length - 1) {
+        chiSoHienTai++;
+        hienThiCauHoi();
+      }
+    }
+
+    function veBangDieuHuong() {
+      const grid = document.getElementById("bangDieuHuong");
+      grid.innerHTML = "";
+      DANH_SACH_CAU_HOI.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        if (baiLamNguoiDung[idx] !== null) dot.classList.add("answered");
+        if (idx === chiSoHienTai) dot.classList.add("current");
+        dot.textContent = idx + 1;
+        dot.onclick = () => {
+          chiSoHienTai = idx;
+          hienThiCauHoi();
+        };
+        grid.appendChild(dot);
+      });
+    }
+
+    function nopBai() {
+      const tongSoCau = DANH_SACH_CAU_HOI.length;
+      const soCauChuaLam = baiLamNguoiDung.filter((x) => x === null).length;
+
+      if (soCauChuaLam > 0) {
+        const xacNhan = confirm(
+          `Bạn vẫn còn ${soCauChuaLam} câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay không?`
+        );
+        if (!xacNhan) return;
+      }
+
+      let soCauDung = 0;
+      const danhSachCauSai = [];
+
+      DANH_SACH_CAU_HOI.forEach((item, index) => {
+        const chon = baiLamNguoiDung[index];
+        if (chon === item.dapAnDung) {
+          soCauDung++;
+        } else {
+          danhSachCauSai.push({
+            soThuTu: index + 1,
+            cauHoi: item.cauHoi,
+            dapAnChon: chon !== null ? item.luaChon[chon] : "Chưa chọn đáp án",
+            dapAnDung: item.luaChon[item.dapAnDung],
+            giaiThich: item.giaiThich || ""
+          });
+        }
+      });
+
+      const diemSo = ((soCauDung / tongSoCau) * 10).toFixed(2);
+      const soCauSai = tongSoCau - soCauDung;
+
+      if (dongHienTaiTrenSheet) {
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "submit",
+            row: dongHienTaiTrenSheet,
+            diem: Number(diemSo)
+          })
+        }).catch((err) => console.error("Lỗi ghi điểm:", err));
+      }
+
+      document.getElementById("quiz-container").style.display = "none";
+      document.getElementById("result-container").style.display = "block";
+
+      document.getElementById("result-student-info").innerHTML =
+        `Thí sinh: <strong>${thiSinhHienTai.ten}</strong> — Lớp: <strong>${thiSinhHienTai.lop}</strong>`;
+      document.getElementById("final-score-text").textContent = `${diemSo} / 10 điểm`;
+      document.getElementById("stat-correct-text").textContent = `✅ Số câu đúng: ${soCauDung}/${tongSoCau}`;
+      document.getElementById("stat-wrong-text").textContent = `❌ Số câu sai / bỏ trống: ${soCauSai}`;
+
+      const wishEl = document.getElementById("result-wish-text");
+      if (Number(diemSo) >= 8) {
+        wishEl.textContent = `🎉 Xuất sắc ${thiSinhHienTai.ten} ơi! Phong độ này chắc chắn sẽ giúp bạn chinh phục điểm cao trong bài kiểm tra thật!`;
+      } else if (Number(diemSo) >= 5) {
+        wishEl.textContent = `💪 Làm tốt lắm ${thiSinhHienTai.ten}! Hãy xem kỹ các câu sai bên dưới để rút kinh nghiệm và bứt phá điểm số nhé!`;
+      } else {
+        wishEl.textContent = `🌱 Cố lên ${thiSinhHienTai.ten} nhé! Ôn lại kỹ phần đáp án sai bên dưới rồi làm lại một lượt nữa để nắm chắc kiến thức trước giờ kiểm tra!`;
+      }
+
+      const wrongSection = document.getElementById("wrong-answers-section");
+      wrongSection.innerHTML = `
+        <h3 class="wrong-list-title">📌 Chi tiết các câu làm sai (Cần ôn lại):</h3>
+        <div id="wrong-answers-list"></div>
+      `;
+      const wrongList = document.getElementById("wrong-answers-list");
+
+      if (danhSachCauSai.length === 0) {
+        wrongList.innerHTML =
+          `<p style="text-align:center; color:#16a34a; font-weight:600; font-size:16px;">🏆 Tuyệt vời! Bạn đã làm đúng 100% tất cả các câu hỏi!</p>`;
+      } else {
+        danhSachCauSai.forEach((sai) => {
+          const card = document.createElement("div");
+          card.className = "wrong-item";
+          card.innerHTML = `
+            <div class="wrong-q">Câu ${sai.soThuTu}: ${sai.cauHoi}</div>
+            <div class="ans-row ans-user-wrong">❌ Bạn chọn: ${sai.dapAnChon}</div>
+            <div class="ans-row ans-right">✅ Đáp án đúng: ${sai.dapAnDung}</div>
+            ${sai.giaiThich ? `<div class="ans-explain">💡 Giải thích: ${sai.giaiThich}</div>` : ""}
+          `;
+          wrongList.appendChild(card);
+        });
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function lamLai() {
+      khoiTaoBaiThi();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
